@@ -18,6 +18,22 @@ curl -fsSL -o .cursor/skills/no-ai-writing/SKILL.md \
 
 Шлях до файлу: `.cursor/skills/no-ai-writing/SKILL.md`. Після цього попроси агента написати або поправити текст. Grok Bot, Claude Projects і решта варіантів описані в [README скіла](no-ai-writing/README.md).
 
+## viral-x-style-linkedin-posts
+
+Чекліст для англомовних LinkedIn-постів про AI, автоматизацію, маркетинг і продукти. Перший рядок несе конкретний факт, у тексті стоять розмовні скорочення, цифри збігаються з карткою. Водичка, тире і шаблонні контрасти з поста зникають.
+
+Агент читає [SKILL.md](viral-x-style-linkedin-posts/SKILL.md). Які пункти є блокерами і як поставити скіл, написано в [README](viral-x-style-linkedin-posts/README.md).
+
+Швидкий старт у Cursor. У корені свого проєкту:
+
+```bash
+mkdir -p .cursor/skills/viral-x-style-linkedin-posts
+curl -fsSL -o .cursor/skills/viral-x-style-linkedin-posts/SKILL.md \
+  https://raw.githubusercontent.com/vasylkhmarenko/Skills/main/viral-x-style-linkedin-posts/SKILL.md
+```
+
+Шлях до файлу: `.cursor/skills/viral-x-style-linkedin-posts/SKILL.md`. Після цього попроси агента написати або поправити пост. Кроки для Grok Bot описані в [README скіла](viral-x-style-linkedin-posts/README.md).
+
 ## llm-council
 
 Збирає раду моделей на складне питання, стратегію чи рішення. ChatGPT, Claude, Gemini, Perplexity і Grok відповідають окремо, потім анонімно рецензують одне одного кожен зі своєї ролі. Голова зводить фінальне рішення. Принцип узято з [karpathy/llm-council](https://github.com/karpathy/llm-council).
