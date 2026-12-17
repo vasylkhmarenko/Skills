@@ -1,38 +1,64 @@
 # Skills
 
-Публічні скіли для агентів. У теці скіла лежать два файли: `SKILL.md` для агента і `README.md` для людини.
+Публічні скіли для агентів за [Agent Skills](https://agentskills.io). У теці скіла лежать два файли: `SKILL.md` для агента і `README.md` для людини. У шапці `SKILL.md` поле `name` збігається з назвою теки: малі літери, слова через дефіс. Опис у `description` каже, що скіл робить і коли його вмикати.
+
+## Куди класти теку
+
+Скопіюй теку `<skill-name>` так, щоб шлях закінчувався на `<skill-name>/SKILL.md`. `<skill-name>` — назва теки в цьому репозиторії. Агенту достатньо `SKILL.md`.
+
+### Claude Code
+
+Файл у репозиторії проєкту:
+
+```text
+.claude/skills/<skill-name>/SKILL.md
+```
+
+Особиста копія на всі локальні проєкти: `~/.claude/skills/<skill-name>/SKILL.md`. У чаті скіл викликають як `/<skill-name>`.
+
+### OpenAI Codex
+
+Файл у репозиторії проєкту:
+
+```text
+.agents/skills/<skill-name>/SKILL.md
+```
+
+Особиста копія: `~/.agents/skills/<skill-name>/SKILL.md`. У чаті скіл викликають як `$<skill-name>` або через `/skills`.
+
+### Cursor і Grok Bot
+
+Файл у репозиторії проєкту:
+
+```text
+.cursor/skills/<skill-name>/SKILL.md
+```
+
+Особиста копія для Cursor: `~/.cursor/skills/<skill-name>/SKILL.md`. У чаті набери `/` і вибери скіл.
+
+З кореня свого проєкту підстав назву теки:
+
+```bash
+mkdir -p .cursor/skills/<skill-name>
+curl -fsSL -o .cursor/skills/<skill-name>/SKILL.md \
+  https://raw.githubusercontent.com/vasylkhmarenko/Skills/main/<skill-name>/SKILL.md
+```
+
+Для Claude Code у цих командах `.cursor` заміни на `.claude`. Для Codex заміни на `.agents`.
+
+Grok Bot читає той самий шлях `.cursor/skills/<skill-name>/SKILL.md`. Якщо скіл зберігають повідомленням у чат, встав туди весь `SKILL.md`. Для `no-ai-writing`, `viral-x-style-linkedin-posts` і `llm-council` ці кроки вже розписані в README скіла.
 
 ## no-ai-writing
 
 Прибирає з українських текстів ознаки AI-стилю зі списку [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Пафос про значущість, формула «не просто X, а й Y», канцелярит і фрази на кшталт «Сподіваюся, це допоможе» з тексту зникають.
 
-Агент читає [SKILL.md](no-ai-writing/SKILL.md). Як поставити скіл і які ознаки він знімає, написано в [README](no-ai-writing/README.md).
-
-Швидкий старт у Cursor. У корені свого проєкту:
-
-```bash
-mkdir -p .cursor/skills/no-ai-writing
-curl -fsSL -o .cursor/skills/no-ai-writing/SKILL.md \
-  https://raw.githubusercontent.com/vasylkhmarenko/Skills/main/no-ai-writing/SKILL.md
-```
-
-Шлях до файлу: `.cursor/skills/no-ai-writing/SKILL.md`. Після цього попроси агента написати або поправити текст. Grok Bot, Claude Projects і решта варіантів описані в [README скіла](no-ai-writing/README.md).
+Агент читає [SKILL.md](no-ai-writing/SKILL.md). Які ознаки він знімає, написано в [README](no-ai-writing/README.md).
 
 ## viral-x-style-linkedin-posts
 
 Чекліст для англомовних LinkedIn-постів про AI, автоматизацію, маркетинг і продукти. Перший рядок несе конкретний факт, у тексті стоять розмовні скорочення, цифри збігаються з карткою. Водичка, тире і шаблонні контрасти з поста зникають.
 
-Агент читає [SKILL.md](viral-x-style-linkedin-posts/SKILL.md). Які пункти є блокерами і як поставити скіл, написано в [README](viral-x-style-linkedin-posts/README.md).
-
-Швидкий старт у Cursor. У корені свого проєкту:
-
-```bash
-mkdir -p .cursor/skills/viral-x-style-linkedin-posts
-curl -fsSL -o .cursor/skills/viral-x-style-linkedin-posts/SKILL.md \
-  https://raw.githubusercontent.com/vasylkhmarenko/Skills/main/viral-x-style-linkedin-posts/SKILL.md
-```
-
-Шлях до файлу: `.cursor/skills/viral-x-style-linkedin-posts/SKILL.md`. Після цього попроси агента написати або поправити пост. Кроки для Grok Bot описані в [README скіла](viral-x-style-linkedin-posts/README.md).
+Агент читає [SKILL.md](viral-x-style-linkedin-posts/SKILL.md). Які пункти є блокерами, написано в [README](viral-x-style-linkedin-posts/README.md).
 
 ## llm-council
 
@@ -40,12 +66,14 @@ curl -fsSL -o .cursor/skills/viral-x-style-linkedin-posts/SKILL.md \
 
 Агент читає [SKILL.md](llm-council/SKILL.md). Як скликати раду і куди класти файл, написано в [README](llm-council/README.md).
 
-Швидкий старт у Cursor. У корені свого проєкту:
+## saraev-style-reels-edit
 
-```bash
-mkdir -p .cursor/skills/llm-council
-curl -fsSL -o .cursor/skills/llm-council/SKILL.md \
-  https://raw.githubusercontent.com/vasylkhmarenko/Skills/main/llm-council/SKILL.md
-```
+План монтажу talking-head Reel про AI-інструменти в стилі Nick Saraev: спліт 9:16, плаваючі вікна, субтитри по 1–3 слова на шві, пробивки і SFX. Ролик 25–50 секунд, CTA «коментуй СЛОВО» на весь екран.
 
-Шлях до файлу: `.cursor/skills/llm-council/SKILL.md`. Після цього попроси агента зібрати раду на питання. Як поставити скіл у Grok Bot, написано в [README скіла](llm-council/README.md).
+Агент читає [SKILL.md](saraev-style-reels-edit/SKILL.md). Формула сценарію, макет і чекліст зібрані в [README](saraev-style-reels-edit/README.md).
+
+## pts-mini-movie-idea-builder
+
+Ідеї, репліки і схема сцени для кіношної мініатюри на 15–30 секунд. У перші секунди вже щось стається, сцена доходить до конкретного фіналу. За замовчуванням це звичайне життя 1990-х і початку 2000-х.
+
+Агент читає [SKILL.md](pts-mini-movie-idea-builder/SKILL.md). Режими ідей, розробки і схеми сцени описані в [README](pts-mini-movie-idea-builder/README.md).
