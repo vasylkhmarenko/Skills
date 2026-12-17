@@ -33,3 +33,19 @@ curl -fsSL -o .cursor/skills/viral-x-style-linkedin-posts/SKILL.md \
 ```
 
 Шлях до файлу: `.cursor/skills/viral-x-style-linkedin-posts/SKILL.md`. Після цього попроси агента написати або поправити пост. Кроки для Grok Bot описані в [README скіла](viral-x-style-linkedin-posts/README.md).
+
+## llm-council
+
+Збирає раду моделей на складне питання, стратегію чи рішення. ChatGPT, Claude, Gemini, Perplexity і Grok відповідають окремо, потім анонімно рецензують одне одного кожен зі своєї ролі. Голова зводить фінальне рішення. Принцип узято з [karpathy/llm-council](https://github.com/karpathy/llm-council).
+
+Агент читає [SKILL.md](llm-council/SKILL.md). Як скликати раду і куди класти файл, написано в [README](llm-council/README.md).
+
+Швидкий старт у Cursor. У корені свого проєкту:
+
+```bash
+mkdir -p .cursor/skills/llm-council
+curl -fsSL -o .cursor/skills/llm-council/SKILL.md \
+  https://raw.githubusercontent.com/vasylkhmarenko/Skills/main/llm-council/SKILL.md
+```
+
+Шлях до файлу: `.cursor/skills/llm-council/SKILL.md`. Після цього попроси агента зібрати раду на питання. Як поставити скіл у Grok Bot, написано в [README скіла](llm-council/README.md).
