@@ -46,7 +46,7 @@ curl -fsSL -o .cursor/skills/<skill-name>/SKILL.md \
 
 Для Claude Code у цих командах `.cursor` заміни на `.claude`. Для Codex заміни на `.agents`.
 
-Grok Bot читає той самий шлях `.cursor/skills/<skill-name>/SKILL.md`. Якщо скіл зберігають повідомленням у чат, встав туди весь `SKILL.md`. Для `no-ai-writing`, `viral-x-style-linkedin-posts` і `llm-council` ці кроки вже розписані в README скіла.
+Grok Bot читає той самий шлях `.cursor/skills/<skill-name>/SKILL.md`. Якщо скіл зберігають повідомленням у чат, встав туди весь `SKILL.md`. Для `no-ai-writing`, `viral-x-style-linkedin-posts`, `llm-council` і `agent-rsi` ці кроки вже розписані в README скіла.
 
 ## no-ai-writing
 
@@ -77,3 +77,9 @@ Grok Bot читає той самий шлях `.cursor/skills/<skill-name>/SKIL
 Ідеї, репліки і схема сцени для кіношної мініатюри на 15–30 секунд. У перші секунди вже щось стається, сцена доходить до конкретного фіналу. За замовчуванням це звичайне життя 1990-х і початку 2000-х.
 
 Агент читає [SKILL.md](pts-mini-movie-idea-builder/SKILL.md). Режими ідей, розробки і схеми сцени описані в [README](pts-mini-movie-idea-builder/README.md).
+
+## agent-rsi
+
+Універсальний цикл самовдосконалення агента: одна зовнішня метрика, зафіксований baseline, одна зміна на цикл, quality floor і журнал експериментів. Після кожного звіту агент порівнює цифри, ставить Keep / Scale / Rollback / Hold і записує експеримент. Інструкція англійською.
+
+Агент читає [SKILL.md](agent-rsi/SKILL.md). Як увімкнути цикл і куди класти файл, написано в [README](agent-rsi/README.md).
